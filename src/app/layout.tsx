@@ -21,10 +21,11 @@ const accent = localFont({
   display: "swap",
 });
 
-const body = localFont({
-  src: "./fonts/PublicSans-Variable.ttf",
-  variable: "--font-body",
-  weight: "100 900",
+const hawkes = localFont({
+  src: "./fonts/Hawkes-MediumNarrow.ttf",
+  weight: "500",
+  style: "normal",
+  variable: "--font-hawkes",
   display: "swap",
 });
 
@@ -111,7 +112,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${accent.variable} ${body.variable}`}
+      className={`${display.variable} ${accent.variable}`}
     >
       <body>
         {/* <Splash /> */}
