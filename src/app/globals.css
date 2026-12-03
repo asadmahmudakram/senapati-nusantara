@@ -869,9 +869,9 @@ a.pager__btn:hover {
   align-items: center;
   gap: 0.6rem;
   height: 56px;
-  padding: 0 1.4rem;
+  padding: 0 1.1rem;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: 0.03em;
   text-transform: uppercase;
