@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { channelYoutube, videos } from "@/data/galeri";
+import VideoYoutube from "@/components/VideoYoutube";
 
 export const metadata: Metadata = {
   title: "Video Senapati Nusantara",
@@ -38,13 +39,7 @@ export default function GaleriVideoPage() {
             {videos.map((video) => (
               <li key={video.id} className="video-card">
                 <div className="video-frame">
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                    title={video.judul}
-                    loading="lazy"
-                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
+                  <VideoYoutube id={video.id} judul={video.judul} />
                 </div>
                 <h2 className="video-card__title">{video.judul}</h2>
               </li>
