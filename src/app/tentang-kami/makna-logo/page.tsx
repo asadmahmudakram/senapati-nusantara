@@ -28,9 +28,9 @@ export default function MaknaLogoPage() {
       }
     >
       <figure className="logo-figure">
-        {/* Letakkan berkas logo di public/images/LOGO-SN.png */}
+        {/* Letakkan berkas logo di public/images/logo-sn.webp */}
         <Image
-          src="/images/LOGO-SN.png"
+          src="/images/logo-sn.webp"
           alt="Logo Senapati Nusantara: keris dan warangka yang dibentuk dari tangan yang menggenggam keris"
           width={360}
           height={360}
