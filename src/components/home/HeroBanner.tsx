@@ -9,7 +9,7 @@ type HeroBannerProps = {
 };
 
 export default function HeroBanner({
-  src = "/images/banner.png",
+  src = "/images/banner.webp",
   alt = "SENAPATI NUSANTARA",
   title,
   text,
