@@ -18,10 +18,10 @@ export const agenda: Agenda[] = [
     },
     kerjaSama: ["SENAPATI NUSANTARA"],
     galeri: [
-      { src: "/images/agenda/mas3-poster.png", alt: "Poster MAS#3 2026" },
-      { src: "/images/agenda/mas3-rundown.png", alt: "Susunan acara MAS#3" },
+      { src: "/images/agenda/mas3-poster.webp", alt: "Poster MAS#3 2026" },
+      { src: "/images/agenda/mas3-rundown.webp", alt: "Susunan acara MAS#3" },
       {
-        src: "/images/agenda/mas3-lokasi.png",
+        src: "/images/agenda/mas3-lokasi.webp",
         alt: "Denah lokasi Gedung Ali Sadikin",
       },
     ],
