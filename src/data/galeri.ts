@@ -1,5 +1,7 @@
 // src/data/galeri.ts
 
+// src/data/galeri.ts
+
 export type Foto = { src: string; alt: string };
 
 export type Album = {
@@ -19,36 +21,43 @@ const nomor = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Membuat daftar foto berurutan dari satu folder di public/images/galeri/.
- * Contoh: seri("mas-2/kongres", "Kongres MAS #2", 9) mengharapkan file
- *   public/images/galeri/mas-2/kongres/01.jpg ... 09.jpg
+ * Contoh: seri("mas-3/kongres", "Kongres MAS #3", 9) mengharapkan file
+ *   public/images/galeri/mas-3/kongres/01.webp ... 09.webp
  */
-function seri(folder: string, label: string, jumlah: number): Foto[] {
+function seri(
+  folder: string,
+  label: string,
+  jumlah: number,
+  ext: "webp" | "jpg" = "webp",
+): Foto[] {
   return Array.from({ length: jumlah }, (_, i) => ({
-    src: `/images/galeri/${folder}/${nomor(i + 1)}.jpg`,
+    src: `/images/galeri/${folder}/${nomor(i + 1)}.${ext}`,
     alt: `${label}, foto ${i + 1}`,
   }));
 }
 
 export const albums: Album[] = [
   {
-    slug: "mas-2-kongres",
-    judul: "Kongres MAS #2",
-    keterangan: "Dokumentasi Kongres Musyawarah Agung SENAPATI NUSANTARA #2.",
-    foto: seri("mas-2/kongres", "Kongres MAS #2", 9),
+    slug: "mas-3-kongres",
+    judul: "Kongres MAS #3",
+    keterangan: "Dokumentasi Kongres Musyawarah Agung SENAPATI NUSANTARA #3.",
+    foto: seri("mas-3/kongres", "Kongres MAS #3", 9),
   },
   {
-    slug: "mas-2-pagelaran",
-    judul: "Pagelaran MAS #2",
-    keterangan: "Dokumentasi Pagelaran keris dan tosan aji MAS #2.",
-    foto: seri("mas-2/pagelaran", "Pagelaran MAS #2", 9),
+    slug: "mas-3-pagelaran",
+    judul: "Pagelaran MAS #3",
+    keterangan: "Dokumentasi Pagelaran keris dan tosan aji MAS #3.",
+    foto: seri("mas-3/pagelaran", "Pagelaran MAS #3", 9),
   },
   {
-    slug: "mas-2-bursa",
-    judul: "Bursa MAS #2",
-    keterangan: "Dokumentasi Bursa Tosan Aji MAS #2.",
-    foto: seri("mas-2/bursa", "Bursa MAS #2", 9),
+    slug: "mas-3-bursa",
+    judul: "Bursa MAS #3",
+    keterangan: "Dokumentasi Bursa Tosan Aji MAS #3.",
+    foto: seri("mas-3/bursa", "Bursa MAS #3", 9),
   },
 ];
+
+// channelYoutube dan videos tetap seperti sebelumnya
 
 export const channelYoutube = "https://www.youtube.com/@senapatinusantara";
 

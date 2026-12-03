@@ -1,6 +1,6 @@
 import type { NewsItem } from "@/types/news";
 import { getSource } from "@/data/sources";
-import { generatedGroups } from "./liputan.generated";
+import { liputanGroups } from "./liputan";
 import { manualItems } from "./liputan.manual";
 import metaJson from "./liputan.meta.json";
 
@@ -21,7 +21,7 @@ type RawGroup = {
 
 type Meta = Record<string, { excerpt?: string; image?: string }>;
 
-const groups: readonly RawGroup[] = generatedGroups;
+const groups: readonly RawGroup[] = liputanGroups;
 const meta = metaJson as Meta;
 
 /** Kategori untuk item manual yang tidak ada di dokumen Word. */
@@ -142,7 +142,7 @@ const BAD_IMAGE = /(logo|favicon|default[_-]?image|portalmadura\.webp|agnez)/i;
 function cleanImage(raw?: string): string | undefined {
   if (!raw) return undefined;
   let url = raw.trim();
-  if (!/^https?:\/\//.test(url)) return undefined;
+  if (!/^(https?:\/\/|\/)/.test(url)) return undefined;
   if (BAD_IMAGE.test(url)) return undefined;
   if (url.endsWith(".")) return undefined; // URL terpotong
   // Kumparan menempelkan tulisan "Konten Media Partner" lewat transformasi gambar. Dibuang.
@@ -186,6 +186,8 @@ function normalizeDate(value: string): string {
  */
 function fallbackExcerpt(date: string): string {
   const d = date.slice(0, 10);
+  if (d >= "2026-11-27" && d <= "2026-11-30")
+    return "Liputan Musyawarah Agung Senapati (MAS) #3 di Taman Ismail Marzuki, Jakarta, 27–29 November 2026.";
   if (d >= "2022-09-01" && d <= "2022-09-15")
     return "Liputan jelang Musyawarah Agung Senapati (MAS) #2 di Yogyakarta, 16–18 September 2022.";
   if (d >= "2022-09-16" && d <= "2022-09-30")
@@ -219,6 +221,20 @@ type Entry = RawItem & {
   manual: boolean;
 };
 
+/** Link yang sudah mati atau bukan artikel. Kunci mengikuti format urlKey (tanpa www, query, dan garis miring akhir). */
+const DEAD = new Set([
+  "beritasatu.com/news/989265/gibran-rakabuming-dilantik-jadi-pengurus-senapati-nusantara/2",
+  "kliktimes.com/topik/musyawarah-agung-senapati-nusantara",
+  "jawapos.com/tag/musyawarah-agung-senapati-nusantara",
+  "kumparan.com/pandangan",
+  "mercusuar.co/2022/09/15/keris-naga-sasra-akan-ditampilkan-pada-pameran-keris-terbesar-se-indonesia-di-bantul",
+  "foxyclicks.com/ingin-melihat-keris-era-majapahit-ayo-datang-ke-pameran-senapati-nusantara-di-jogja",
+  "foxyclicks.com/25-november-diusulkan-menjadi-hari-kerris-nasional",
+  "rctiplus.com/news/detail/nasional/2953481/buka-kongres-senapati-nusantara-hasto:-indonesia-bangsa-besar-dan-penguasa-iptek",
+  "warganews.com/politik/gibran-dan-hendrar-prihadi-jadi-dewan-pembina-senapati-nusantara",
+  "koran-jakarta.com/senapati-nusantara-sukses-gelar-musyawarah-agung-di-yogya-yang-jadi-tonggak-kebangkitan-dunia-keris-nasional-paska-",
+]);
+
 const entries: Entry[] = [
   ...groups.flatMap((g) =>
     g.items.map((item, index) => ({
@@ -236,7 +252,7 @@ const entries: Entry[] = [
     index,
     manual: true,
   })),
-];
+].filter((e) => !DEAD.has(urlKey(e.url)));
 
 const byUrl = new Map<string, Entry[]>();
 for (const e of entries) {

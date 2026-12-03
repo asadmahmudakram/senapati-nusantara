@@ -179,6 +179,17 @@ export const sources: Source[] = [
     url: "https://seputarmadura.com",
   },
   { slug: "karer-id", name: "Karer.id", url: "https://news.karer.id" },
+  { slug: "daulat-co", name: "Daulat", url: "https://www.daulat.co" },
+  {
+    slug: "otonominews-id",
+    name: "Otonomi News",
+    url: "https://www.otonominews.id",
+  },
+  {
+    slug: "faktanasional-net",
+    name: "Fakta Nasional",
+    url: "https://faktanasional.net",
+  },
 ];
 
 const bySlug = new Map(sources.map((source) => [source.slug, source]));
