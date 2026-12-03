@@ -10,7 +10,7 @@ export function SiteLogo({ className = "" }: { className?: string }) {
       className={`brand ${className}`.trim()}
     >
       <Image
-        src="/images/header-SN.webp"
+        src="/images/header-sn.webp"
         alt={siteConfig.name}
         width={2040}
         height={770}
