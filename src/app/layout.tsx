@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/ICON-SN.png",
+        url: "/images/icon-sn.webp",
         width: 2040,
         height: 770,
         alt: siteConfig.name,
@@ -91,15 +91,15 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} – ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: ["/images/ICON-SN.png"],
+    images: ["/images/icon-sn.webp"],
   },
   alternates: {
     canonical: "/",
   },
   icons: {
-    icon: "/images/ICON-SN.png",
-    shortcut: "/images/ICON-SN.png",
-    apple: "/images/ICON-SN.png",
+    icon: "/images/icon-sn.webp",
+    shortcut: "/images/icon-sn.webp",
+    apple: "/images/icon-sn.webp",
   },
 };
 
