@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { albums } from "@/data/galeri";
+import GaleriFoto from "@/components/GaleriFoto";
 
 export const metadata: Metadata = {
   title: "Galeri Foto",
@@ -47,26 +47,7 @@ export default function GaleriFotoPage() {
             <p className="galeri-album__ket">{album.keterangan}</p>
           )}
 
-          <ul className="galeri-grid">
-            {album.foto.map((foto) => (
-              <li key={foto.src} className="galeri-item">
-                <a
-                  href={foto.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Buka foto penuh: ${foto.alt}`}
-                >
-                  <Image
-                    src={foto.src}
-                    alt={foto.alt}
-                    fill
-                    sizes="(min-width: 900px) 25vw, (min-width: 560px) 33vw, 50vw"
-                    className="galeri-item__img"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <GaleriFoto foto={album.foto} />
         </section>
       ))}
     </div>
