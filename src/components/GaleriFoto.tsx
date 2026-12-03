@@ -4,19 +4,28 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Foto } from "@/data/galeri";
 
+const tambah = (set: Set<string>, nilai: string) => new Set(set).add(nilai);
+
 export default function GaleriFoto({ foto }: { foto: Foto[] }) {
+  const [rusak, setRusak] = useState<Set<string>>(new Set());
+  const [termuat, setTermuat] = useState<Set<string>>(new Set());
   const [index, setIndex] = useState<number | null>(null);
   const sentuhX = useRef<number | null>(null);
 
+  const tampil = foto.filter((f) => !rusak.has(f.src));
+  const total = tampil.length;
+
   const tutup = useCallback(() => setIndex(null), []);
   const berikut = useCallback(
-    () => setIndex((i) => (i === null ? i : (i + 1) % foto.length)),
-    [foto.length],
+    () => setIndex((i) => (i === null || total === 0 ? i : (i + 1) % total)),
+    [total],
   );
   const sebelum = useCallback(
     () =>
-      setIndex((i) => (i === null ? i : (i - 1 + foto.length) % foto.length)),
-    [foto.length],
+      setIndex((i) =>
+        i === null || total === 0 ? i : (i - 1 + total) % total,
+      ),
+    [total],
   );
 
   useEffect(() => {
@@ -51,10 +60,16 @@ export default function GaleriFoto({ foto }: { foto: Foto[] }) {
     sentuhX.current = null;
   };
 
+  if (total === 0) {
+    return <p className="galeri-kosong">Foto album ini segera hadir.</p>;
+  }
+
+  const aktif = index !== null ? tampil[index] : null;
+
   return (
     <>
       <ul className="galeri-grid">
-        {foto.map((f, i) => (
+        {tampil.map((f, i) => (
           <li key={f.src} className="galeri-item">
             <button
               type="button"
@@ -67,18 +82,27 @@ export default function GaleriFoto({ foto }: { foto: Foto[] }) {
                 alt={f.alt}
                 fill
                 sizes="(min-width: 900px) 25vw, (min-width: 560px) 33vw, 50vw"
-                className="galeri-item__img"
+                className={`galeri-item__img${
+                  termuat.has(f.src) ? " is-loaded" : ""
+                }`}
+                onLoad={() => setTermuat((s) => tambah(s, f.src))}
+                onError={() => setRusak((s) => tambah(s, f.src))}
               />
+              <span className="galeri-item__cap">
+                <span>Foto {i + 1}</span>
+                <span aria-hidden="true">⤢</span>
+              </span>
             </button>
           </li>
         ))}
       </ul>
 
-      {index !== null && (
+      {aktif && index !== null && (
         <div
           className="lightbox"
           role="dialog"
           aria-modal="true"
+          aria-label={aktif.alt}
           onClick={tutup}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -92,42 +116,50 @@ export default function GaleriFoto({ foto }: { foto: Foto[] }) {
             ✕
           </button>
 
-          <button
-            type="button"
-            className="lightbox__btn lightbox__prev"
-            aria-label="Foto sebelumnya"
-            onClick={(e) => {
-              e.stopPropagation();
-              sebelum();
-            }}
-          >
-            ‹
-          </button>
+          {total > 1 && (
+            <button
+              type="button"
+              className="lightbox__btn lightbox__prev"
+              aria-label="Foto sebelumnya"
+              onClick={(e) => {
+                e.stopPropagation();
+                sebelum();
+              }}
+            >
+              ‹
+            </button>
+          )}
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="lightbox__img"
-            src={foto[index].src}
-            alt={foto[index].alt}
-            draggable={false}
-            onClick={(e) => e.stopPropagation()}
-          />
+          <figure className="lightbox__fig" onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={aktif.src}
+              className="lightbox__img"
+              src={aktif.src}
+              alt={aktif.alt}
+              draggable={false}
+            />
+            <figcaption className="lightbox__ket">
+              <span>{aktif.alt}</span>
+              <span>
+                {index + 1} / {total}
+              </span>
+            </figcaption>
+          </figure>
 
-          <button
-            type="button"
-            className="lightbox__btn lightbox__next"
-            aria-label="Foto berikutnya"
-            onClick={(e) => {
-              e.stopPropagation();
-              berikut();
-            }}
-          >
-            ›
-          </button>
-
-          <p className="lightbox__hitung">
-            {index + 1} / {foto.length}
-          </p>
+          {total > 1 && (
+            <button
+              type="button"
+              className="lightbox__btn lightbox__next"
+              aria-label="Foto berikutnya"
+              onClick={(e) => {
+                e.stopPropagation();
+                berikut();
+              }}
+            >
+              ›
+            </button>
+          )}
         </div>
       )}
     </>

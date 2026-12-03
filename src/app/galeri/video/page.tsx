@@ -12,16 +12,6 @@ export const metadata: Metadata = {
 export default function GaleriVideoPage() {
   return (
     <div className="container page">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li>
-            <Link href="/">Beranda</Link>
-          </li>
-          <li>Galeri</li>
-          <li aria-current="page">Video</li>
-        </ol>
-      </nav>
-
       <header className="page__header">
         <p className="page__kicker">Galeri</p>
         <h1 className="page__title">Video Senapati Nusantara</h1>
@@ -29,7 +19,10 @@ export default function GaleriVideoPage() {
 
       {videos.length === 0 ? (
         <div className="empty">
-          <p>Video akan segera ditambahkan. Sementara itu, tonton di kanal YouTube kami.</p>
+          <p>
+            Video akan segera ditambahkan. Sementara itu, tonton di kanal
+            YouTube kami.
+          </p>
           <a
             className="btn"
             href={channelYoutube}
