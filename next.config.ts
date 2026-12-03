@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Hanya untuk membuka server dev dari HP. Ganti dengan IP laptop Anda, atau hapus bila tidak dipakai.
   allowedDevOrigins: ["192.168.1.10"],
+  
   async headers() {
     return [
       {
