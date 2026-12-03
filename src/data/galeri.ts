@@ -31,7 +31,7 @@ function seri(
   ext: "webp" | "jpg" = "webp",
 ): Foto[] {
   return Array.from({ length: jumlah }, (_, i) => ({
-    src: `/images/galeri/${folder}/${nomor(i + 1)}.${ext}`,
+    src: `/galeri/foto/${folder}/foto-${i + 1}.${ext}`,
     alt: `${label}, foto ${i + 1}`,
   }));
 }
@@ -41,19 +41,19 @@ export const albums: Album[] = [
     slug: "mas-3-kongres",
     judul: "Kongres MAS #3",
     keterangan: "Dokumentasi Kongres Musyawarah Agung SENAPATI NUSANTARA #3.",
-    foto: seri("mas-3/kongres", "Kongres MAS #3", 9),
+    foto: seri("mas-3-kongres", "Kongres MAS #3", 9),
   },
   {
     slug: "mas-3-pagelaran",
     judul: "Pagelaran MAS #3",
     keterangan: "Dokumentasi Pagelaran keris dan tosan aji MAS #3.",
-    foto: seri("mas-3/pagelaran", "Pagelaran MAS #3", 9),
+    foto: seri("mas-3-pagelaran", "Pagelaran MAS #3", 9),
   },
   {
     slug: "mas-3-bursa",
     judul: "Bursa MAS #3",
     keterangan: "Dokumentasi Bursa Tosan Aji MAS #3.",
-    foto: seri("mas-3/bursa", "Bursa MAS #3", 9),
+    foto: seri("mas-3-bursa", "Bursa MAS #3", 9),
   },
 ];
 
