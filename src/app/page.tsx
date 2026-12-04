@@ -36,7 +36,7 @@ export default function HomePage() {
   const row = rest.slice(0, 3);
   const more = rest.slice(3, 15);
   const trending = getTrending(8);
-  const blocks = getCategoryBlocks(3, 4);
+  const blocks = getCategoryBlocks(3, 6);
 
   return (
     <>
