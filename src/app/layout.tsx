@@ -115,7 +115,50 @@ export default function RootLayout({
       className={`${display.variable} ${accent.variable}`}
     >
       <body>
-        {/* <Splash /> */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  name: siteConfig.name,
+                  alternateName: [
+                    "Senapati Nusantara",
+                    "Senapatinusantara",
+                    "SN",
+                    siteConfig.fullName,
+                  ],
+                  legalName: siteConfig.fullName,
+                  url: siteConfig.url,
+                  logo: `${siteConfig.url}/images/logo-sn.webp`,
+                  sameAs: [
+                    "https://www.youtube.com/@senapatinusantara8328",
+                    "https://www.facebook.com/senapatinusantara",
+                    "https://www.instagram.com/senapatinusantara",
+                  ],
+                  email: siteConfig.email,
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress:
+                      "Jl. Ring-Road Selatan No. 69, Sokowaten, Tamanan",
+                    addressLocality: "Banguntapan, Bantul",
+                    addressRegion: "D.I. Yogyakarta",
+                    postalCode: "55191",
+                    addressCountry: "ID",
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  name: siteConfig.name,
+                  url: siteConfig.url,
+                  inLanguage: "id-ID",
+                },
+              ],
+            }),
+          }}
+        />
         <a className="skip-link" href="#konten">
           Lewati ke konten
         </a>

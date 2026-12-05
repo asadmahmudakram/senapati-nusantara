@@ -2,10 +2,10 @@ export const siteConfig = {
   name: "SENAPATI NUSANTARA",
   fullName: "Serikat Nasional Pelestari Tosan Aji Nusantara",
   legalNumber: "SK Kemenkumham Nomor AHU.0015215.AH.01.07.2017",
-  tagline: "Kabar terkini dari seluruh Nusantara",
   domain: "senapatinusantara.org",
+  tagline: "Pelestari Tosan Aji Nusantara",
   description:
-    "Portal yang merangkum headline dari berbagai media nasional dan daerah, dengan tautan langsung ke sumber aslinya.",
+    "Situs resmi Senapati Nusantara (Serikat Nasional Pelestari Tosan Aji Nusantara): berita, agenda, dan dokumentasi pelestarian keris dan tosan aji, termasuk Musyawarah Agung (MAS) #3 dan perjuangan Hari Keris Nasional.",
   /** Atur NEXT_PUBLIC_SITE_URL di .env.local dan di hosting. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://senapatinusantara.org",
   /** Ganti lewat NEXT_PUBLIC_CONTACT_EMAIL. Nilai bawaan hanyalah contoh. */
