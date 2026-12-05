@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { channelYoutube, videos } from "@/data/galeri";
 import VideoYoutube from "@/components/VideoYoutube";
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { albums } from "@/data/galeri";
 import GaleriFoto from "@/components/GaleriFoto";
 import AlbumDropdown from "@/components/AlbumDropdown";
